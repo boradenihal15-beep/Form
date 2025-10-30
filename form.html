@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <form id="Myform" onsubmit=" return validate()">
+        <label>Name</label><br>
+        <input type="text" id="Name"><br>
+
+        <label>Password</label><br>
+        <input type="password" id="Password"><br>
+
+        <label>confirm Password</label><br>
+        <input type="password" id="confirmpassword"><br>
+
+        <label >Email</label><br>
+        <input type="text" id="email"><br>
+
+        <select name="country" id="select">
+            <option value="IN">india</option>
+            <option value="PAK">pakistan</option>
+        </select> <br>
+
+        <input type="radio">YES <br>
+
+        <input type="radio">NO <br>
+        <input type="submit">
+    </form>
+    <script>
+        function validate(){
+            let Username=document.getElementById("Name").value.trim();
+            let password=document.getElementById("Password").value.trim();
+            let cp=document.getElementById("confirmpassword").value.trim();
+            let email=document.getElementById("email").value;
+
+            if(Username===""){
+                alert("Enter name");
+                return false;
+            }
+            if(password===""){
+                alert("Enter password");
+                return false;
+            }else if(!/^[A-Z](?=.*[0-9])(?=.*[!@#$%^&*]).{5,}$/.test(password)){
+                alert("Min 8 characters, must include at least one letter and one number");
+                return false
+            }
+            if(cp===""){
+                alert("Enter confirmpassword");
+                return false;
+            }else if(cp!=password){
+                alert("confirmpassword not matched");
+                return false;
+            }
+            if(email===""){
+                alert("Enter Email");
+                return false;
+            }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+                alert("Email invvalid");
+                return false;
+            }
+
+            return true;
+        }
+
+    </script>
+</body>
+</html>
